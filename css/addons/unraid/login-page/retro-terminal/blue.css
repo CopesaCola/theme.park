@@ -10,7 +10,8 @@
 --body-before:#70d7f61a;
 --body-after: #70d7f633;
 --body-animation: flicker;
---logo: url(/theme.park/css/addons/unraid/login-page/alien/logo/wings.png) center no-repeat;
+--logo: none; /* old logo: url(/theme.park/css/addons/unraid/login-page/alien/logo/wings.png) center no-repeat */
+--crt-logo: url(/theme.park/css/addons/unraid/login-page/alien/logo/encom_transparent_transformed.png);
 --text-color: #70d7f6;
 --input-color: #70d7f6;
 --link-color: #70d7f6;
@@ -30,4 +31,20 @@
 --text-shadow: 0 0 8px;
 --text-shadow-color: #70d7f6;
 --box-shadow: 0 0 15px;
+}
+
+/*___CRT LOGO___*/
+/* The logo file is used as a brightness mask and filled with --text-color, so it always matches the theme. */
+/* The stacked shadows brighten the fill, the last one is the same 8px glow the text uses. */
+#login .logo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--text-color);
+    -webkit-mask: var(--crt-logo) center / min(460px, 118%) auto no-repeat;
+    mask: var(--crt-logo) center / min(460px, 118%) auto no-repeat;
+    mask-mode: luminance;
+}
+#login .logo {
+    filter: drop-shadow(0 0 0 var(--text-color)) drop-shadow(0 0 0 var(--text-color)) drop-shadow(var(--text-shadow) var(--text-shadow-color));
 }
