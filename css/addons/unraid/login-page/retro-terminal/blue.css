@@ -34,17 +34,22 @@
 }
 
 /*___CRT LOGO___*/
-/* The logo file is used as a brightness mask and filled with --text-color, so it always matches the theme. */
-/* The stacked shadows brighten the fill, the last one is the same 8px glow the text uses. */
+/* Plain background image plus filters, so it also works in Safari on iPhone and Mac (luminance masks do not). */
+/* hue/saturate/brightness shift the logo's own blue to --text-color (#70d7f6). drop-shadow is the same 8px glow the text uses. */
 #login .logo::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: var(--text-color);
-    -webkit-mask: var(--crt-logo) center / min(460px, 118%) auto no-repeat;
-    mask: var(--crt-logo) center / min(460px, 118%) auto no-repeat;
-    mask-mode: luminance;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--crt-logo) center no-repeat;
+    background-size: 460px auto;
+    -webkit-filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
+    filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
 }
-#login .logo {
-    filter: drop-shadow(0 0 0 var(--text-color)) drop-shadow(0 0 0 var(--text-color)) drop-shadow(var(--text-shadow) var(--text-shadow-color));
+@media (max-width: 500px) {
+    #login .logo::before {
+        background-size: 104vw auto;
+    }
 }
