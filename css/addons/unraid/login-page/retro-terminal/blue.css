@@ -44,11 +44,23 @@
     bottom: 0;
     left: 0;
     background: var(--crt-logo) center no-repeat;
-    background-size: 460px auto;
+    /* 456px puts the logo's own scanlines exactly 4px apart, the same as the page overlay. Other sizes cause dark bands. */
+    background-size: 456px auto;
     -webkit-filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
     filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
 }
+/* Phones: let the logo and its glow use the full screen width */
 @media (max-width: 500px) {
+    #login .logo {
+        overflow: visible !important;
+    }
+    #login .logo::before {
+        left: -1rem;
+        right: -1rem;
+    }
+}
+/* Phones too narrow for the full-size logo */
+@media (max-width: 374px) {
     #login .logo::before {
         background-size: 104vw auto;
     }
