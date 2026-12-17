@@ -7,35 +7,35 @@
 @import url(/theme.park/css/addons/unraid/login-page/retro-terminal/retro-terminal-base.css);
 :root {
 --main-bg-color:black;
---body-before:#70d7f61a;
---body-after: #70d7f633;
+--body-before:#4ab8dc1a;
+--body-after: #4ab8dc33;
 --body-animation: flicker;
 --logo: none; /* old logo: url(/theme.park/css/addons/unraid/login-page/alien/logo/wings.png) center no-repeat */
 --crt-logo: url(/theme.park/css/addons/unraid/login-page/alien/logo/encom_transparent_transformed.png);
---text-color: #70d7f6;
---input-color: #70d7f6;
---link-color: #70d7f6;
+--text-color: #4ab8dc;
+--input-color: #4ab8dc;
+--link-color: #4ab8dc;
 --link-color-hover: #8f2809;
---case-color: #70d7f6;
---button-text-color: #70d7f6;
+--case-color: #4ab8dc;
+--button-text-color: #4ab8dc;
 --button-text-color-hover: #000;
---button-color: #70d7f6;
+--button-color: #4ab8dc;
 --button-color-hover: #8f2809;
 --selection-color: #8f2809;
---custom-text-header:#70d7f6;
---custom-text-header-shadow:#70d7f6;
+--custom-text-header:#4ab8dc;
+--custom-text-header-shadow:#4ab8dc;
 --custom-text-header-animation: textflicker;
 --input-font: 'Share Tech Mono', monospace;
 --text-font: 'Share Tech Mono', monospace;
 --loginbox-background-color: transparent;
 --text-shadow: 0 0 8px;
---text-shadow-color: #70d7f6;
+--text-shadow-color: #4ab8dc;
 --box-shadow: 0 0 15px;
 }
 
 /*___CRT LOGO___*/
 /* Plain background image plus filters, so it also works in Safari on iPhone and Mac (luminance masks do not). */
-/* hue/saturate/brightness shift the logo's own blue to --text-color (#70d7f6). drop-shadow is the same 8px glow the text uses. */
+/* hue/saturate/brightness shift the logo's own blue to --text-color (#4ab8dc). drop-shadow is the same 8px glow the text uses. */
 #login .logo::before {
     content: "";
     position: absolute;
@@ -46,8 +46,8 @@
     background: var(--crt-logo) center no-repeat;
     /* 456px puts the logo's own scanlines exactly 4px apart, the same as the page overlay. Other sizes cause dark bands. */
     background-size: 456px auto;
-    -webkit-filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
-    filter: hue-rotate(-10deg) saturate(0.55) brightness(1.6) drop-shadow(var(--text-shadow) var(--text-shadow-color));
+    -webkit-filter: hue-rotate(-9deg) saturate(0.7) brightness(1.35) drop-shadow(var(--text-shadow) var(--text-shadow-color));
+    filter: hue-rotate(-9deg) saturate(0.7) brightness(1.35) drop-shadow(var(--text-shadow) var(--text-shadow-color));
 }
 /* Phones: let the logo and its glow use the full screen width */
 @media (max-width: 500px) {
